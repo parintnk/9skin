@@ -20,7 +20,7 @@ export default function Section1Hero({ data }: { data: S1Hero }) {
         </div>
         <div className="relative z-10 flex flex-col flex-1 px-7 pt-12 pb-5">
           <div className="flex items-center justify-center mt-[80px]">
-            <Image src={img(data.logo)} alt="9skin 玖膚" width={160} height={58} className="w-[200px] h-auto object-cover" style={{ filter: "brightness(0) invert(1)", opacity: 0.90 }} priority />
+            <Image src={img(data.logo)} alt="9skin 玖膚" width={160} height={58} className="w-[200px] h-auto object-cover" style={{ filter: "brightness(0) invert(1)", opacity: 0.90 }} loading="eager" />
           </div>
           <div className="mt-5">
             <h1 className="text-[2.25rem] font-medium text-center leading-snug mb-10" style={{ color: "#F0EBE2", letterSpacing: "0.04em" }}>
@@ -83,7 +83,11 @@ export default function Section1Hero({ data }: { data: S1Hero }) {
         </div>
 
         <div className="hidden lg:block relative lg:w-[32%] xl:w-[34%]">
-          <Image src={img(data.heroImage)} alt="9skin" fill sizes="(min-width: 1024px) 34vw, 100vw" className="object-cover object-[center_15%]" priority fetchPriority="high" />
+          {/* Lazy on purpose: on desktop the LCP is the large heading text, not
+              this 34vw side image. Keeping it lazy stops next/image from emitting
+              a preload that, on mobile (where this column is display:none), would
+              resolve to a wasteful full-width second download of the hero. */}
+          <Image src={img(data.heroImage)} alt="9skin" fill sizes="(min-width: 1024px) 34vw, 100vw" className="object-cover object-[center_15%]" />
         </div>
       </main>
 

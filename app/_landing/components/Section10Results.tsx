@@ -17,7 +17,7 @@ export default function Section10Results({ data, s10bData, onOpenLightbox }: { d
           </div>
           <div data-reveal="fade" className="text-center mb-6 sm:mb-16">
             <h2 className="text-2xl sm:text-3xl lg:text-[2.6rem] font-light leading-snug mb-4" style={{ letterSpacing: "0.04em" }}>{data.heading}</h2>
-            <p className="text-sm lg:text-[17px] font-light" style={{ color: "var(--brand-dark)", opacity: 0.72, letterSpacing: "0.05em" }}>{data.subheading}</p>
+            <p className="text-sm lg:text-[17px] font-light" style={{ color: "var(--brand-dark)", opacity: 0.85, letterSpacing: "0.05em" }}>{data.subheading}</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
             {data.items.map((item, i) => (

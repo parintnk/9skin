@@ -6,6 +6,10 @@ const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
 
 const nextConfig: NextConfig = {
   experimental: {
+    // Inline CSS into the HTML <head> instead of a render-blocking <link>.
+    // On high-latency mobile this removes the extra round-trip that was
+    // delaying FCP/LCP by ~6s.
+    inlineCss: true,
     serverActions: {
       bodySizeLimit: "20mb",
     },
@@ -30,6 +34,12 @@ const nextConfig: NextConfig = {
       "img-src 'self' data: blob: https: http:",
       "frame-src 'self' https://translate.google.com https://translate.googleapis.com",
       "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net",
+      // Hardening directives — block plugin embeds, <base> hijacking, and
+      // any site framing us (clickjacking). The site only frames others
+      // (frame-src for Google Translate), so 'none' here is safe.
+      "object-src 'none'",
+      "base-uri 'self'",
+      "frame-ancestors 'none'",
     ].join("; ");
 
     return [
@@ -39,6 +49,12 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: csp },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
         ],
       },
       {

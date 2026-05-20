@@ -45,7 +45,7 @@ export default function Section7Transformation({ data }: { data: S7Transformatio
                   </div>
                 </div>
               </div>
-              <p className="text-[11px] font-light leading-[1.55]" style={{ color: "var(--brand-dark)", opacity: 0.72, letterSpacing: "0.01em" }}>{item.text}</p>
+              <p className="text-[11px] font-light leading-[1.55]" style={{ color: "var(--brand-dark)", opacity: 0.85, letterSpacing: "0.01em" }}>{item.text}</p>
             </div>
           </div>
         ))}

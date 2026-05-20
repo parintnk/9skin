@@ -47,7 +47,7 @@ function S5Carousel({ cards }: { cards: S5WhyChoose["columns"] }) {
       </div>
       <div className="flex sm:hidden justify-center gap-4 mt-3 mb-2">
         {cards.map((col, i) => (
-          <button key={i} className="transition-all duration-300" style={{ fontSize: 11, fontWeight: i === s5Active ? 500 : 300, letterSpacing: "0.05em", color: i === s5Active ? "var(--brand-dark)" : "rgba(56,50,42,0.35)", paddingBottom: 2, background: "none", borderTop: "none", borderLeft: "none", borderRight: "none", borderBottomStyle: "solid", borderBottomWidth: 1.5, borderBottomColor: i === s5Active ? "var(--brand-dark)" : "transparent" }} onClick={() => { const el = s5Ref.current; if (!el) return; const cardW = el.scrollWidth / cards.length; el.scrollTo({ left: cardW * i, behavior: "smooth" }); }}>
+          <button key={i} className="transition-all duration-300" style={{ fontSize: 11, fontWeight: i === s5Active ? 500 : 300, letterSpacing: "0.05em", color: i === s5Active ? "var(--brand-dark)" : "var(--brand-muted)", paddingBottom: 2, background: "none", borderTop: "none", borderLeft: "none", borderRight: "none", borderBottomStyle: "solid", borderBottomWidth: 1.5, borderBottomColor: i === s5Active ? "var(--brand-dark)" : "transparent" }} onClick={() => { const el = s5Ref.current; if (!el) return; const cardW = el.scrollWidth / cards.length; el.scrollTo({ left: cardW * i, behavior: "smooth" }); }}>
             {col.label}
           </button>
         ))}

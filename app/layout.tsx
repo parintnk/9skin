@@ -11,7 +11,10 @@ const notoSerifTC = Noto_Serif_TC({
   subsets: ["latin"],
   weight: ["400"],
   display: "swap",
-  preload: true,
+  // The visible text is Traditional Chinese; next/font cannot preload CJK
+  // glyph subsets, so preloading the (barely used) latin subset only steals
+  // a high-priority slot from the LCP hero image. Let it load on demand.
+  preload: false,
   fallback: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
   adjustFontFallback: false,
 });
@@ -96,14 +99,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-TW">
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/img/Page%201.JPG"
-          fetchPriority="high"
-        />
-      </head>
       <body className={`${notoSerifTC.variable} antialiased`}>
         <noscript>
           <iframe
