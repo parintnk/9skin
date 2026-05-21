@@ -14,7 +14,7 @@ import { ensureAnalytics } from "@/app/components/Analytics";
 export function trackBookNow(location: string) {
   if (typeof window === "undefined") return;
   ensureAnalytics();
-  window.fbq?.("track", "Purchase");
+  window.fbq?.("track", "Purchase", { value: 0.0, currency: "USD" });
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: "book_now_click", cta_location: location });
 }
