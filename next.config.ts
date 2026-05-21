@@ -28,12 +28,12 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   async headers() {
     const csp = [
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://*.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://*.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://ssl.google-analytics.com https://connect.facebook.net",
       "style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https: http:",
       "frame-src 'self' https://translate.google.com https://translate.googleapis.com",
-      "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net",
+      "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://www.facebook.com https://connect.facebook.net",
       // Hardening directives — block plugin embeds, <base> hijacking, and
       // any site framing us (clickjacking). The site only frames others
       // (frame-src for Google Translate), so 'none' here is safe.

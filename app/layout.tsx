@@ -107,6 +107,14 @@ export default function RootLayout({
             width="0"
             style={{ display: "none", visibility: "hidden" }}
           />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src="https://www.facebook.com/tr?id=2062313540985989&ev=PageView&noscript=1"
+            alt=""
+          />
         </noscript>
         <Analytics />
         <GoogleTranslateProvider />

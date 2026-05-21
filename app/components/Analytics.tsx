@@ -4,10 +4,21 @@ import { useEffect } from "react";
 
 const GTM_ID = "GTM-WP39DXVH";
 const GA_ID = "G-6FL7Q6B68M";
+const META_PIXEL_ID = "2062313540985989";
+
+type FbqFn = ((...args: unknown[]) => void) & {
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[];
+  push: unknown;
+  loaded: boolean;
+  version: string;
+};
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
+    fbq?: FbqFn;
+    _fbq?: FbqFn;
   }
 }
 
@@ -35,6 +46,32 @@ function inject() {
     init.text = `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${GA_ID}');`;
     document.head.appendChild(init);
   });
+
+  injectMetaPixel();
+}
+
+function injectMetaPixel() {
+  if (window.fbq) return;
+
+  const fbq = function (...args: unknown[]) {
+    if (fbq.callMethod) fbq.callMethod(...args);
+    else fbq.queue.push(args);
+  } as FbqFn;
+
+  fbq.queue = [];
+  fbq.push = fbq;
+  fbq.loaded = true;
+  fbq.version = "2.0";
+  window.fbq = fbq;
+  if (!window._fbq) window._fbq = fbq;
+
+  const t = document.createElement("script");
+  t.async = true;
+  t.src = "https://connect.facebook.net/en_US/fbevents.js";
+  document.head.appendChild(t);
+
+  fbq("init", META_PIXEL_ID);
+  fbq("track", "PageView");
 }
 
 export default function Analytics() {
