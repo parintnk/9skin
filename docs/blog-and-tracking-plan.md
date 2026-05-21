@@ -1,6 +1,6 @@
 # แผนงาน: Conversion Tracking (#5) + ระบบ Blog/Article (#6)
 
-> **สถานะ:** เอกสารวางแผน — ยังไม่ลงมือ implement (บันทึกไว้อ้างอิงก่อน)
+> **สถานะ:** Part A (#5) ทำเสร็จแล้ว ✅ · Part B (#6 blog) ยังเป็นแผน รอ implement
 > **อัปเดต:** 2026-05-21
 
 ---
@@ -12,29 +12,43 @@
 | 1 | Google Search Console | ✅ เสร็จ — verify แบบ domain property (`sc-domain:9skin999.com`) ผ่าน DNS, มีข้อมูล search เข้ามาแล้ว ไม่ต้องแก้โค้ด |
 | 2 | Google Analytics | ✅ เสร็จ — GA4 `G-6FL7Q6B68M` ใน `app/components/Analytics.tsx` |
 | 3 / 4 | Meta Pixel + ฝัง code | ✅ เสร็จ — Pixel `2062313540985989` (โหลดแบบ deferred) + `<noscript>` fallback ใน `layout.tsx` |
-| 5 | Event "Purchase" ปุ่ม Book Now | ⬜ ตามแผน Part A |
-| 6 | หน้า Blog + ระบบเขียนบทความ | ⬜ ตามแผน Part B |
+| 5 | Event "Purchase" ปุ่ม Book Now | ✅ เสร็จ — ดู Part A (ยิง `Purchase` + `{value, currency}` ครบ 3 ปุ่ม, build/lint ผ่าน) |
+| 6 | หน้า Blog + ระบบเขียนบทความ | ⬜ ตามแผน Part B (ยังไม่ implement) |
 
 **ทำไม blog ดีต่อ SEO:** ปัจจุบันเว็บเป็น landing page หน้าเดียว (1 URL) ติดอันดับได้จำกัด — blog เพิ่มหลาย URL เล็งคีย์เวิร์ด long-tail, เก็บ traffic ต้นทาง (informational), สร้าง topical authority, และส่งสัญญาณ fresh content แผนนี้ใส่ SEO ต่อบทความครบ (meta, canonical, OG, JSON-LD `BlogPosting`, dynamic sitemap)
 
 ---
 
-## Part A — #5: ปุ่ม "Book Now" → Purchase event
+## Part A — #5: ปุ่ม "Book Now" → Purchase event ✅ (เสร็จแล้ว)
 
 ### แนวคิด
 Meta Pixel โหลดแบบ lazy (idle/interaction แรก) ใน `app/components/Analytics.tsx` ผ่าน `inject()` ที่เป็น module-private — การคลิก CTA อาจเป็น interaction แรก ทำให้ `window.fbq` ยังไม่มี จึงต้องสั่งโหลด analytics ให้แน่ใจก่อนยิง (`fbq` มี queue ในตัว ยิงก่อน `fbevents.js` โหลดได้ปลอดภัย)
 
-### สิ่งที่แก้
+### สิ่งที่ทำแล้ว
 1. **`app/components/Analytics.tsx`** — export `ensureAnalytics()` ที่เรียก `inject()` เดิม (idempotent ด้วย guard `injected`) ไม่เปลี่ยนพฤติกรรม deferred
 2. **`lib/track.ts`** (ใหม่, client util) — `trackBookNow(location: string)`:
    - เรียก `ensureAnalytics()`
-   - `window.fbq?.("track", "Purchase")`
-   - `window.dataLayer?.push({ event: "book_now_click", cta_location: location })` (ให้ GTM/GA4 map conversion)
-   - ประกาศ type ของ `fbq`/`dataLayer` ให้ครบ (โปรเจกต์ lint `no-explicit-any` เป็น **error**)
-3. ใส่ `onClick={() => trackBookNow("...")}` (ไม่ `preventDefault` — event ส่งผ่าน beacon/queue ก่อน navigate) ที่ปุ่ม LINE ทุกจุด:
-   - `app/_landing/components/SectionNav.tsx` — floating FAB (`FabItem`, ~L52–59)
-   - `app/_landing/components/Section10Results.tsx` — ปุ่ม "LINE 立即預約 · Book Now" (~L44)
-   - `app/_landing/components/Footer.tsx` — ไอคอน LINE (~L10) *(optional, intent ต่ำกว่า)*
+   - `window.fbq?.("track", "Purchase", { value: 0.0, currency: "USD" })` — ใส่ `value`/`currency` ตามที่ทีม FB ads (阿凱) ขอ
+   - `window.dataLayer.push({ event: "book_now_click", cta_location: location })` (ให้ GTM/GA4 map conversion + แยกได้ว่ามาจากปุ่มไหน)
+   - type ของ `fbq`/`dataLayer` ประกาศ global ใน `Analytics.tsx` (โปรเจกต์ lint `no-explicit-any` เป็น **error**)
+3. ใส่ `onClick={() => trackBookNow("...")}` (ไม่ `preventDefault` — event ส่งผ่าน beacon/queue ก่อน navigate) ที่ปุ่ม LINE **ครบทั้ง 3 จุด**:
+   - `app/_landing/components/SectionNav.tsx` — floating FAB "我要預約" → `"fab"` (เพิ่ม prop `onClick` ใน `FabItem`)
+   - `app/_landing/components/Section10Results.tsx` — ปุ่ม "LINE 立即預約 · Book Now" → `"section10"`
+   - `app/_landing/components/Footer.tsx` — ไอคอน LINE (เพิ่ม `"use client"`) → `"footer"`
+
+ยืนยันแล้ว: `npm run build` (Node 22) + `eslint` ผ่าน ไม่มี error ใหม่
+
+### วิธีตรวจหลัง deploy (DevTools)
+- **Network tab** → filter `tr/?` → กดปุ่ม Book Now → เห็น request `www.facebook.com/tr/?id=2062313540985989&ev=Purchase&cd[value]=0.00&cd[currency]=USD`
+- **Console** → `window.dataLayer` เห็น `{event:"book_now_click", cta_location:...}`
+- หรือใช้ extension **Meta Pixel Helper** / **Events Manager → Test Events**
+- หมายเหตุ: pixel deferred → ต้อง scroll/คลิกก่อน `window.fbq` ถึงจะมี; Meta auto-check อาจขึ้นเตือนชั่วคราว ให้ยืนยันด้วย Test Events
+
+### ฝั่ง Meta ที่ต้องทำเพิ่ม (นอกโค้ด เพื่อใช้ยิงแอด)
+- Verify domain `9skin999.com` ใน Business Manager
+- เพิ่ม `Purchase` ใน Aggregated Event Measurement (สำหรับผู้ใช้ iOS)
+- เลือก `Purchase` เป็น optimization event ตอนสร้างแคมเปญ
+- (option) ตั้ง Conversions API กัน event หายจาก ad blocker / iOS
 
 ---
 

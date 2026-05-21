@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Serif_TC } from "next/font/google";
+import Script from "next/script";
 import GoogleTranslateProvider from "./components/GoogleTranslateProvider";
 import Analytics from "./components/Analytics";
 import "./globals.css";
 
 const GTM_ID = "GTM-WP39DXVH";
+const CONTENTSQUARE_SRC = "https://t.contentsquare.net/uxa/57cae90a8bf55.js";
 
 const notoSerifTC = Noto_Serif_TC({
   variable: "--font-noto-serif-tc",
@@ -117,6 +119,10 @@ export default function RootLayout({
           />
         </noscript>
         <Analytics />
+        {/* Contentsquare (UXA) — session replay / behaviour analytics.
+            afterInteractive: loads async after hydration so it captures the
+            session early without blocking first paint. */}
+        <Script src={CONTENTSQUARE_SRC} strategy="afterInteractive" />
         <GoogleTranslateProvider />
         {children}
         <script
