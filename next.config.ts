@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https: http:",
-      "frame-src 'self' https://translate.google.com https://translate.googleapis.com",
+      "frame-src 'self' https://translate.google.com https://translate.googleapis.com https://www.facebook.com",
       "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://www.facebook.com https://connect.facebook.net https://*.contentsquare.net https://*.contentsquare.com",
       // Contentsquare spins up a session-replay Web Worker from a same-origin blob:
       "worker-src 'self' blob:",
