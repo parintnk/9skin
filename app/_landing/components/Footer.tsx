@@ -1,4 +1,7 @@
+"use client";
+
 import { SiLine, SiInstagram } from "react-icons/si";
+import { trackBookNow } from "@/lib/track";
 import type { FooterContent } from "@/lib/content/types";
 
 export default function Footer({ data }: { data: FooterContent }) {
@@ -7,7 +10,7 @@ export default function Footer({ data }: { data: FooterContent }) {
       <div className="max-w-4xl mx-auto px-6 py-10 text-center">
         <h2 className="text-2xl sm:text-3xl font-light" style={{ color: "#E8E2DA", letterSpacing: "0.18em" }}>{data.brand}</h2>
         <div className="mt-5 flex items-center justify-center gap-5">
-          <a href={data.lineUrl} target="_blank" rel="noopener noreferrer" aria-label="LINE" className="transition-opacity hover:opacity-60" style={{ color: "var(--brand-footer-text)", opacity: 0.78 }}>
+          <a href={data.lineUrl} target="_blank" rel="noopener noreferrer" aria-label="LINE" onClick={() => trackBookNow("footer")} className="transition-opacity hover:opacity-60" style={{ color: "var(--brand-footer-text)", opacity: 0.78 }}>
             <SiLine size={20} />
           </a>
           <a href={data.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="transition-opacity hover:opacity-60" style={{ color: "var(--brand-footer-text)", opacity: 0.78 }}>

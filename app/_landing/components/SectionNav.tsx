@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LuChevronUp, LuX } from "react-icons/lu";
 import { SiLine, SiInstagram } from "react-icons/si";
+import { trackBookNow } from "@/lib/track";
 
 export default function SectionNav({
   scrollPct,
@@ -56,6 +57,7 @@ export default function SectionNav({
           delay={60}
           bg="#06C755"
           icon={<SiLine size={22} color="white" />}
+          onClick={() => trackBookNow("fab")}
         />
         <button
           type="button"
@@ -110,7 +112,7 @@ export default function SectionNav({
 }
 
 function FabItem({
-  href, label, show, delay, bg, icon, textLabel,
+  href, label, show, delay, bg, icon, textLabel, onClick,
 }: {
   href: string;
   label: string;
@@ -119,6 +121,7 @@ function FabItem({
   bg: string;
   icon?: React.ReactNode;
   textLabel?: string;
+  onClick?: () => void;
 }) {
   return (
     <a
@@ -127,6 +130,7 @@ function FabItem({
       rel="noopener noreferrer"
       aria-label={label}
       tabIndex={show ? 0 : -1}
+      onClick={onClick}
       className="group flex items-center gap-2.5"
       style={{
         opacity: show ? 1 : 0,

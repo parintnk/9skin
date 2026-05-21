@@ -74,6 +74,15 @@ function injectMetaPixel() {
   fbq("track", "PageView");
 }
 
+/**
+ * Force GTM / GA / Meta Pixel to load now instead of waiting for idle.
+ * Used by CTA click handlers so a conversion event has a pixel to fire into,
+ * even when the click is the visitor's first interaction. Idempotent.
+ */
+export function ensureAnalytics() {
+  inject();
+}
+
 export default function Analytics() {
   useEffect(() => {
     if (injected) return;

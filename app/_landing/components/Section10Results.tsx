@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { SiLine } from "react-icons/si";
 import { img } from "@/lib/img";
+import { trackBookNow } from "@/lib/track";
 import type { S10Results, S10bCTA } from "@/lib/content/types";
 
 export default function Section10Results({ data, s10bData, onOpenLightbox }: { data: S10Results; s10bData: S10bCTA; onOpenLightbox: (images: string[], index: number) => void }) {
@@ -41,7 +42,7 @@ export default function Section10Results({ data, s10bData, onOpenLightbox }: { d
           <p className="text-[11px] tracking-[0.35em] uppercase font-light" style={{ color: "var(--brand-footer-text)", opacity: 0.6 }}>{s10bData.eyebrow}</p>
           <h2 className="text-2xl sm:text-3xl lg:text-[2.4rem] font-light leading-snug" style={{ color: "var(--brand-footer-text)", letterSpacing: "0.04em" }}>{s10bData.heading}</h2>
           <p className="text-[15px] lg:text-[17px] font-light max-w-md leading-loose" style={{ color: "rgba(197,186,176,0.8)", letterSpacing: "0.03em" }}>{s10bData.text}</p>
-          <a href={s10bData.buttonUrl} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-3 px-8 py-4 rounded-full font-light text-sm transition-opacity hover:opacity-85" style={{ backgroundColor: "#06C755", color: "white", letterSpacing: "0.12em" }}>
+          <a href={s10bData.buttonUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackBookNow("section10")} className="mt-2 flex items-center gap-3 px-8 py-4 rounded-full font-light text-sm transition-opacity hover:opacity-85" style={{ backgroundColor: "#06C755", color: "white", letterSpacing: "0.12em" }}>
             <SiLine size={20} />
             {s10bData.buttonText}
           </a>
