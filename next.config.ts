@@ -36,12 +36,9 @@ const nextConfig: NextConfig = {
       "connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net https://www.facebook.com https://connect.facebook.net https://*.contentsquare.net https://*.contentsquare.com",
       // Contentsquare spins up a session-replay Web Worker from a same-origin blob:
       "worker-src 'self' blob:",
-      // Hardening directives — block plugin embeds, <base> hijacking, and
-      // any site framing us (clickjacking). The site only frames others
-      // (frame-src for Google Translate), so 'none' here is safe.
       "object-src 'none'",
       "base-uri 'self'",
-      "frame-ancestors 'none'",
+      "frame-ancestors 'self'",
     ].join("; ");
 
     return [
@@ -51,7 +48,7 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: csp },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           {
             key: "Strict-Transport-Security",
