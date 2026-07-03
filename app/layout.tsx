@@ -25,7 +25,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.9skin999.com";
 const SITE_NAME = "9skin 玖膚";
 const SITE_TITLE = "9skin 玖膚｜專業養膚．肌膚資產管理";
 const SITE_DESC = "9skin 玖膚 — 養膚是一件深遠的事。我們陪你規劃專屬保養計畫，從痘痘、敏感、毛孔到輪廓緊緻，全方位深層調理。台北松江南京、高雄巨蛋雙店服務。";
-const OG_IMAGE = `${SITE_URL}/img/Page%201.JPG`;
+const OG_IMAGE = `${SITE_URL}/img/og.jpg`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -71,13 +71,24 @@ export const viewport: Viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "BeautySalon",
+  "@id": `${SITE_URL}/#business`,
   name: "9skin",
   alternateName: "玖膚",
   url: SITE_URL,
   image: OG_IMAGE,
+  logo: `${SITE_URL}/img/9skin%20logo.png`,
   description: SITE_DESC,
   priceRange: "$$",
-  sameAs: ["https://line.me/R/ti/p/@9skin"],
+  openingHours: "Mo-Su 11:00-21:00",
+  sameAs: ["https://line.me/R/ti/p/@9skin", "https://www.instagram.com/9skin_999/"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "護膚課程",
+    itemListElement: ["韓式深層保養", "再生光", "草藥煥膚", "玖式微針", "無痕水光", "童顏外泌體"].map(
+      (name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } }),
+    ),
+  },
+  // ponytail: add telephone / streetAddress / geo per location once the business supplies them
   location: [
     {
       "@type": "Place",

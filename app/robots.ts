@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
           "/api/",
           "/admin/",
           "/admin",
-          "/_next/static/",
+          "/preview",
           "/*?*utm_",
           "/*?*fbclid=",
           "/*?*gclid=",
