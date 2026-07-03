@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LuChevronUp, LuX } from "react-icons/lu";
 import { SiLine, SiInstagram } from "react-icons/si";
-import { trackBookNow } from "@/lib/track";
+import { trackBookNow, trackClick } from "@/lib/track";
 
 export default function SectionNav({
   scrollPct,
@@ -49,6 +49,7 @@ export default function SectionNav({
           delay={0}
           bg="linear-gradient(135deg, #833AB4 0%, #E1306C 50%, #F77737 100%)"
           icon={<SiInstagram size={20} color="white" />}
+          onClick={() => trackClick("instagram:nav")}
         />
         <FabItem
           href={lineUrl}
@@ -64,17 +65,23 @@ export default function SectionNav({
           onClick={() => setOpen(o => !o)}
           aria-label={open ? "Close contact" : "我要預約"}
           aria-expanded={open}
-          className="relative w-[68px] h-[68px] rounded-full flex items-center justify-center transition-all duration-300 hover:scale-105 group"
+          className={`relative w-[68px] h-[68px] rounded-full flex items-center justify-center transition-all duration-300 hover:scale-105 group ${open ? "" : "fab-blink"}`}
           style={{
-            background: "radial-gradient(circle at 30% 25%, #565A4C 0%, #404338 60%, #303228 100%)",
-            boxShadow: "0 10px 28px rgba(64,67,56,0.35), 0 2px 6px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.15)",
+            background: "radial-gradient(circle at 30% 25%, #D8B274 0%, #B88E4A 55%, #96702F 100%)",
+            boxShadow: "0 10px 28px rgba(150,112,47,0.4), 0 2px 6px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.35)",
           }}
         >
+          {!open && (
+            <span
+              aria-hidden
+              className="fab-halo absolute inset-0 rounded-full pointer-events-none"
+            />
+          )}
           <span
             aria-hidden
             className="absolute inset-[3px] rounded-full pointer-events-none transition-opacity duration-300"
             style={{
-              border: "1px solid rgba(255,255,255,0.15)",
+              border: "1px solid rgba(255,255,255,0.35)",
               opacity: open ? 0 : 1,
             }}
           />
