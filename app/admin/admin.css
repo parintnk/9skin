@@ -105,3 +105,23 @@
   padding: 12px;
 }
 .a-divider { height: 1px; background: var(--a-border); }
+
+/* --- Analytics dashboard --- */
+.a-input { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--a-border); background: var(--a-surface); color: var(--a-text); font-size: 13px; }
+.a-input:focus { outline: none; border-color: var(--a-gold); }
+
+@keyframes a-draw { to { stroke-dashoffset: 0; } }
+.a-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: a-draw 1.2s cubic-bezier(.5,0,.2,1) forwards; }
+.a-area { opacity: 0; animation: a-fade 1.2s ease forwards .2s; }
+.a-dot  { opacity: 0; animation: a-fade .4s ease forwards; }
+@keyframes a-fade { to { opacity: 1; } }
+
+@keyframes a-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.a-rise { animation: a-rise .5s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes a-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.a-bar-fill { transform-origin: left; animation: a-grow .9s cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .a-line, .a-area, .a-dot, .a-rise, .a-bar-fill { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
+}

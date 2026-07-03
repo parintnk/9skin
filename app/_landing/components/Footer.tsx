@@ -1,7 +1,7 @@
 "use client";
 
 import { SiLine, SiInstagram } from "react-icons/si";
-import { trackBookNow } from "@/lib/track";
+import { trackBookNow, trackClick } from "@/lib/track";
 import type { FooterContent } from "@/lib/content/types";
 
 export default function Footer({ data }: { data: FooterContent }) {
@@ -13,7 +13,7 @@ export default function Footer({ data }: { data: FooterContent }) {
           <a href={data.lineUrl} target="_blank" rel="noopener noreferrer" aria-label="LINE" onClick={() => trackBookNow("footer")} className="transition-opacity hover:opacity-60" style={{ color: "var(--brand-footer-text)", opacity: 0.78 }}>
             <SiLine size={20} />
           </a>
-          <a href={data.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="transition-opacity hover:opacity-60" style={{ color: "var(--brand-footer-text)", opacity: 0.78 }}>
+          <a href={data.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" onClick={() => trackClick("instagram:footer")} className="transition-opacity hover:opacity-60" style={{ color: "var(--brand-footer-text)", opacity: 0.78 }}>
             <SiInstagram size={20} />
           </a>
         </div>

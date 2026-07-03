@@ -120,9 +120,24 @@ body {
   animation: pop-in 0.45s ease-out both;
 }
 
+/* ── Booking FAB attention pulse ── */
+@keyframes fab-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(184,142,74,0.55); }
+  70%  { box-shadow: 0 0 0 16px rgba(184,142,74,0); }
+  100% { box-shadow: 0 0 0 0 rgba(184,142,74,0); }
+}
+.fab-halo { animation: fab-pulse 2.4s ease-out infinite; }
+
+@keyframes fab-blink {
+  0%, 100% { transform: scale(1);    filter: brightness(1); }
+  50%      { transform: scale(1.08); filter: brightness(1.18); }
+}
+.fab-blink { animation: fab-blink 1.3s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; transform: none; transition: none; }
   [data-reveal="pop"] { opacity: 1; animation: none; }
+  .fab-halo, .fab-blink { animation: none; }
 }
 
 /* ── Google Translate: hide banner & widget ── */
