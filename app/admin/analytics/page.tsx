@@ -115,9 +115,12 @@ export default async function AnalyticsPage({
 
         {/* Date range picker */}
         <form method="get" className="a-card p-4 mb-6 flex flex-wrap items-end gap-4 a-rise" style={{ animationDelay: ".04s" }}>
-          <span className="inline-flex items-center gap-1.5 self-center text-xs font-medium" style={{ color: "var(--a-text-muted)" }}>
-            <LuCalendar size={14} /> Range
-          </span>
+          <div className="flex flex-col gap-1">
+            <span className="text-[11px] font-medium" aria-hidden style={{ visibility: "hidden" }}>Range</span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium" style={{ color: "var(--a-text-muted)", padding: "8px 0" }}>
+              <LuCalendar size={14} /> Range
+            </span>
+          </div>
           <label className="flex flex-col gap-1">
             <span className="text-[11px] font-medium" style={{ color: "var(--a-text-muted)" }}>From</span>
             <input type="date" name="from" defaultValue={from} max={to} className="a-input" />
