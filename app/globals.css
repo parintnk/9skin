@@ -129,7 +129,10 @@ body {
 .fab-halo { animation: fab-pulse 2.4s ease-out infinite; }
 
 @keyframes fab-blink {
-  0%, 100% { transform: scale(1);    filter: brightness(1); }
+  /* No filter on the end frames: brightness(1) gets minified to brightness()
+     in the production build, which WebKit rejects. Omitting it interpolates
+     from the element's base filter (none) instead — same visual result. */
+  0%, 100% { transform: scale(1); }
   50%      { transform: scale(1.08); filter: brightness(1.18); }
 }
 .fab-blink { animation: fab-blink 1.3s ease-in-out infinite; }
