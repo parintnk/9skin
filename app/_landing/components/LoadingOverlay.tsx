@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export default function LoadingOverlay() {
+export default function LoadingOverlay({ onDone }: { onDone?: () => void }) {
   const [ready, setReady] = useState(false);
   const [hidden, setHidden] = useState(false);
 
@@ -20,15 +20,21 @@ export default function LoadingOverlay() {
       reveal();
     } else {
       window.addEventListener("load", reveal, { once: true });
-      return () => window.removeEventListener("load", reveal);
+      // Don't hold the page hostage to a stalled image request on slow networks.
+      const cap = window.setTimeout(reveal, 4000);
+      return () => {
+        window.removeEventListener("load", reveal);
+        window.clearTimeout(cap);
+      };
     }
   }, []);
 
   useEffect(() => {
     if (!ready) return;
+    onDone?.();
     const t = window.setTimeout(() => setHidden(true), 500);
     return () => window.clearTimeout(t);
-  }, [ready]);
+  }, [ready, onDone]);
 
   if (hidden) return null;
 

@@ -32,6 +32,10 @@ export default function LandingClient({ content: initial, previewMode }: { conte
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [lightboxImages, setLightboxImages] = useState<string[]>([]);
   const [scrollPct, setScrollPct] = useState(0);
+  // Reveals for the first viewport must wait for the loading overlay to lift,
+  // otherwise they finish invisibly behind it. No overlay in preview mode.
+  const [introDone, setIntroDone] = useState(previewMode);
+  const markIntroDone = useCallback(() => setIntroDone(true), []);
 
   const openLightbox = useCallback((images: string[], index: number) => {
     setLightboxImages(images);
@@ -50,6 +54,7 @@ export default function LandingClient({ content: initial, previewMode }: { conte
   }, []);
 
   useEffect(() => {
+    if (!introDone) return;
     const apply = () => {
       const els = document.querySelectorAll("[data-reveal]");
       const obs = new IntersectionObserver(
@@ -67,7 +72,7 @@ export default function LandingClient({ content: initial, previewMode }: { conte
       return () => obs.disconnect();
     };
     return apply();
-  }, [content]);
+  }, [content, introDone]);
 
   useEffect(() => {
     if (!previewMode) return;
@@ -83,7 +88,7 @@ export default function LandingClient({ content: initial, previewMode }: { conte
 
   return (
     <div style={{ backgroundColor: "var(--brand-cream)", color: "var(--brand-dark)" }}>
-      {!previewMode && <LoadingOverlay />}
+      {!previewMode && <LoadingOverlay onDone={markIntroDone} />}
       <ScrollProgress scrollPct={scrollPct} />
       <Section1Hero data={content.s1_hero} />
       <Section2Concerns data={content.s2_concerns} />
